@@ -3,39 +3,50 @@ import styled from "styled-components";
 /*
   Component: MoodSelector
   Responsible for: Emily Goyal
-  Logic: lets user pick a mood
+  Logic: lets the user select a mood
 */
 
 interface Props {
-    setMood: (mood: string) => void;
+  setMood: (mood: string) => void;
 }
 
 const Container = styled.div`
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 2%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 0 16px;
 `;
 
 const Button = styled.button`
-  padding: 10px 15px;
-  border-radius: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
   border: none;
+
   background: black;
   color: white;
   cursor: pointer;
+  font-size: 14px;
+
+  &:hover {
+    opacity: 0.9;
+  }
 `;
 
 export default function MoodSelector({ setMood }: Props) {
-    const moods = ["happy", "sad", "chill", "workout", "focus"];
+  const moods = ["happy", "sad", "chill", "workout", "focus"];
 
-    return (
-        <Container>
-            {moods.map((mood) => (
-                <Button key={mood} onClick={() => setMood(mood)}>
-                    {mood}
-                </Button>
-            ))}
-        </Container>
-    );
+  return (
+    <Container>
+      {moods.map((mood) => (
+        <Button key={mood} onClick={() => setMood(mood)}>
+          {mood}
+        </Button>
+      ))}
+    </Container>
+  );
 }

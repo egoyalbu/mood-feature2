@@ -11,28 +11,31 @@ import Playlist from "../../components/Playlist";
   Logic: manages selected mood and passes it to components
 */
 
-//NOTE - height still needs to be fixed
 const Wrapper = styled.div`
-    font-family: monospace;
-    width: 85vw;
-    margin: 0 auto;
-    height: 210vh;
-    background-image: linear-gradient(to bottom, #ccdcff, #b3beff, #9a99f2);
+  font-family: monospace;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding-bottom: 40px;
+  box-sizing: border-box;
+  background-image: linear-gradient(to bottom, #ccdcff, #b3beff, #9a99f2);
+  overflow-x: hidden;
 `;
 
 const Title = styled.h1`
-    text-align: center;
+  text-align: center;
+  margin: 0;
+  padding-top: 40px;
 `;
 
 export default function Home() {
-    const [mood, setMood] = useState<string>("");
+  const [mood, setMood] = useState<string>("");
 
-    return (
-        <Wrapper>
-            <Title>MoodMix 🎵</Title>
-
-            <MoodSelector setMood={setMood} />
-            <Playlist mood={mood} />
-        </Wrapper>
-    );
+  return (
+    <Wrapper>
+      <Title>MoodMix 🎵</Title>
+      <MoodSelector setMood={setMood} />
+      <Playlist mood={mood} />
+    </Wrapper>
+  );
 }
